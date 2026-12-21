@@ -153,7 +153,11 @@ public class DataHandler {
 		if (meta == null) return null;
 
 		final PersistentDataContainer container = meta.getPersistentDataContainer();
-		return container.get((useMinecraft ? NamespacedKey.minecraft(key) : pluginKey(key)), dataType);
+		try {
+			return container.get((useMinecraft ? NamespacedKey.minecraft(key) : pluginKey(key)), dataType);
+		} catch (IllegalArgumentException e) { // stored under a different type (legacy/foreign data): treat as absent
+			return null;
+		}
 	}
 
 	/**
