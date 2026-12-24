@@ -251,6 +251,11 @@ Modifier:
     Description: "Friere das Wasser um dich herum!"
     ModifierItemName: "Eisiger Kristall"
     DescriptionModifierItem: "Modifizierungs-Item für die Eisig-Modifizierung"
+  Frostbite:
+    Name: "Frostbite"
+    Description: "Friert das Ziel für %duration Ticks * %multiplier je Stufe ein!"
+    ModifierItemName: "Verzauberte Eiskugel"
+    DescriptionModifierItem: "Modifikator-Item für den Frostbite-Modifikator"
   Glowing:
     Name: "Leuchtend"
     Description: "Bringe deine Feinde für %durationmin bis zu %durationmax Sekunden zum Leuchten! (abhängig vom Level)"

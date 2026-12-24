@@ -131,6 +131,14 @@ public class ModManager {
 		incompatibilityList.add(Thorned.instance().getKey() + ":" + Undead.instance().getKey());
 		incompatibilityList.add(Webbed.instance().getKey() + ":" + Undead.instance().getKey());
 		incompatibilityList.add(Withered.instance().getKey() + ":" + Undead.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Fiery.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Glowing.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Poisonous.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Webbed.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Withered.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Shulking.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Scotopic.instance().getKey());
+		incompatibilityList.add(Frostbite.instance().getKey() + ":" + Undead.instance().getKey());
 		incompatibilityList.add(MultiShot.instance().getKey() + ":" + Explosive.instance().getKey());
 		incompatibilityList.add(Ender.instance().getKey() + ":" + Explosive.instance().getKey());
 		incompatibilityList.add(Sharpness.instance().getKey() + ":" + Explosive.instance().getKey());

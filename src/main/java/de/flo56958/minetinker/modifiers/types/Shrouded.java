@@ -125,6 +125,10 @@ public class Shrouded extends Modifier implements Listener {
 
 		cloud.addCustomEffect(new PotionEffect(PotionEffectType.BLINDNESS, duration, 0, false, false), true);
 		ArrayList<String> extras = new ArrayList<>();
+		if (modManager.hasMod(tool, Frostbite.instance()) && player.hasPermission(Frostbite.instance().getUsePermission())) {
+			extras.add(Frostbite.instance().getKey());
+			cloud.addCustomEffect(Frostbite.instance().getPotionEffect(event, cloud, player, tool), true);
+		}
 		if (modManager.hasMod(tool, Glowing.instance()) && player.hasPermission(Glowing.instance().getUsePermission())) {
 			extras.add(Glowing.instance().getKey());
 			cloud.addCustomEffect(Glowing.instance().getPotionEffect(event, cloud, player, tool), true);

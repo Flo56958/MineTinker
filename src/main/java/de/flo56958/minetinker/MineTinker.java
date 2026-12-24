@@ -148,6 +148,7 @@ public class MineTinker extends JavaPlugin {
 		modManager.register(Farming.instance());
 		modManager.register(Fiery.instance());
 		modManager.register(Freezing.instance());
+		modManager.register(Frostbite.instance());
 		modManager.register(Glowing.instance());
 		modManager.register(Hardened.instance());
 		modManager.register(Haste.instance());

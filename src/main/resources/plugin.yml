@@ -229,6 +229,7 @@ permissions:
       minetinker.modifiers.photosynthesis.*: true
       minetinker.modifiers.piercing.*: true
       minetinker.modifiers.poisonous.*: true
+      minetinker.modifiers.frostbite.*: true
       minetinker.modifiers.power.*: true
       minetinker.modifiers.propelling.*: true
       minetinker.modifiers.protecting.*: true
@@ -802,6 +803,21 @@ permissions:
       minetinker.modifiers.luck.apply: true
   minetinker.modifiers.luck.apply:
     description: Allows to apply luck to a MineTinker-Tool
+    default: true
+
+  minetinker.modifiers.frostbite.*:
+    children:
+      minetinker.modifiers.frostbite.apply: true
+      minetinker.modifiers.frostbite.craft: true
+      minetinker.modifiers.frostbite.use: true
+  minetinker.modifiers.frostbite.apply:
+    description: Allows to apply Frostbite to a MineTinker-Tool
+    default: true
+  minetinker.modifiers.frostbite.craft:
+    description: Allows to craft a Frostbite-Modifiers
+    default: true
+  minetinker.modifiers.frostbite.use:
+    description: Allows to use Frostbite on a MineTinker-Tool
     default: true
 
   minetinker.modifiers.poisonous.*:

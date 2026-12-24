@@ -251,6 +251,11 @@ Modifier:
     Description: "Freeze the water around you!"
     ModifierItemName: "Icy Crystal"
     DescriptionModifierItem: "Modifier-Item for the Freezing-Modifier"
+  Frostbite:
+    Name: "Frostbite"
+    Description: "Freezes the target for %duration Ticks * %multiplier per level!"
+    ModifierItemName: "Enchanted Ice Ball"
+    DescriptionModifierItem: "Modifier-Item for the Frostbite-Modifier"
   Glowing:
     Name: "Glowing"
     Description: "Make enemies glow for %durationmin to %durationmax seconds! (dependent on level)"
