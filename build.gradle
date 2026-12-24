@@ -68,3 +68,23 @@ processResources {
             "project.description": project.description
     ]
 }
+
+// Every Bukkit reference of the built jar must exist in each supported API. Add new Minecraft versions here.
+// Run with `./gradlew linkCheck`; Gradle itself has to run on JDK 25+ for this.
+tasks.register('linkCheck')
+['1.21.8', '1.21.9', '1.21.10', '1.21.11', '26.1.1', '26.1.2', '26.2', '26.3', '26.4'].each { mc ->
+    def api = configurations.create("linkCheck$mc") {
+        attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25) // 26.x APIs need Java 25
+    }
+    dependencies.add(api.name, "org.spigotmc:spigot-api:$mc-R0.1-SNAPSHOT")
+
+    def linkCheck = tasks.register("linkCheck$mc", Exec) {
+        dependsOn shadowJar
+        inputs.files(api, file('gradle/LinkCheck.java'))
+        doFirst {
+            commandLine "${System.getProperty('java.home')}/bin/java", file('gradle/LinkCheck.java'),
+                    shadowJar.archiveFile.get().asFile, api.asPath, mc
+        }
+    }
+    tasks.named('linkCheck') { dependsOn(linkCheck) }
+}
