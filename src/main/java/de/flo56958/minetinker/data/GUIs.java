@@ -338,7 +338,8 @@ public class GUIs {
 			toolmap.put(ToolType.PICKAXE, new ItemStack(Material.DIAMOND_PICKAXE, 1));
 			toolmap.put(ToolType.SHOVEL, new ItemStack(Material.DIAMOND_SHOVEL, 1));
 			toolmap.put(ToolType.SWORD, new ItemStack(Material.DIAMOND_SWORD, 1));
-			toolmap.put(ToolType.SPEAR, new ItemStack(Material.DIAMOND_SPEAR, 1));
+			final Material spear = Material.getMaterial("DIAMOND_SPEAR"); // 1.21.11+
+			if (spear != null) toolmap.put(ToolType.SPEAR, new ItemStack(spear, 1));
 
 			toolmap.put(ToolType.BOW, new ItemStack(Material.BOW, 1));
 			toolmap.put(ToolType.CROSSBOW, new ItemStack(Material.CROSSBOW, 1));
@@ -357,6 +358,7 @@ public class GUIs {
 			toolmap.put(ToolType.MACE, new ItemStack(Material.MACE, 1));
 
 			List<ToolType> toolTypes = new ArrayList<>(List.of(ToolType.values()));
+			toolTypes.removeIf(type -> !toolmap.containsKey(type));
 			toolTypes.remove(ToolType.INVALID);
 			toolTypes.remove(ToolType.OTHER);
 

@@ -11,7 +11,9 @@ import de.flo56958.minetinker.utils.playerconfig.PlayerConfigurationManager;
 import de.flo56958.minetinker.utils.playerconfig.PlayerConfigurationOption;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.enchantments.Enchantment;
@@ -28,6 +30,9 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Propelling extends CooldownModifier implements Listener {
 
@@ -61,7 +66,7 @@ public class Propelling extends CooldownModifier implements Listener {
 
 	@Override
 	public @NotNull List<Enchantment> getAppliedEnchantments() {
-		return Arrays.asList(Enchantment.RIPTIDE, Enchantment.WIND_BURST, Enchantment.LUNGE);
+		return Stream.of(Enchantment.RIPTIDE, Enchantment.WIND_BURST, lunge()).filter(Objects::nonNull).collect(Collectors.toList()); // GUIs sorts this list
 	}
 
 	@Override
@@ -94,6 +99,10 @@ public class Propelling extends CooldownModifier implements Listener {
 		this.cooldownInSeconds = config.getDouble("CooldownInSeconds", 5.0);
 	}
 
+	private static Enchantment lunge() { // 1.21.11+
+		return Registry.ENCHANTMENT.get(NamespacedKey.minecraft("lunge"));
+	}
+
 	@Override
 	public boolean applyMod(Player player, ItemStack tool, boolean isCommand) {
 		ItemMeta meta = tool.getItemMeta();
@@ -102,7 +111,7 @@ public class Propelling extends CooldownModifier implements Listener {
 			if (ToolType.TRIDENT.contains(tool.getType()))
 				meta.addEnchant(Enchantment.RIPTIDE, modManager.getModLevel(tool, this), true);
 			else if (ToolType.SPEAR.contains(tool.getType()))
-				meta.addEnchant(Enchantment.LUNGE, modManager.getModLevel(tool, this), true);
+				meta.addEnchant(lunge(), modManager.getModLevel(tool, this), true);
 			else if (!ToolType.ELYTRA.contains(tool.getType()))
 				meta.addEnchant(Enchantment.WIND_BURST, modManager.getModLevel(tool, this), true);
 			//Elytra does not get an enchantment

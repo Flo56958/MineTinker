@@ -1,6 +1,8 @@
 package de.flo56958.minetinker.data;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -51,7 +53,7 @@ public enum ToolType {
 		tools.put(ToolType.FISHINGROD, new HashSet<>(Collections.singletonList(Material.FISHING_ROD)));
 		tools.put(ToolType.SHIELD, new HashSet<>(Collections.singletonList(Material.SHIELD)));
 		tools.put(ToolType.SHOVEL, new HashSet<>(Tag.ITEMS_SHOVELS.getValues()));
-		tools.put(ToolType.SPEAR, new HashSet<>(Tag.ITEMS_SPEARS.getValues()));
+		tools.put(ToolType.SPEAR, getTagValues("spears"));
 		tools.put(ToolType.SWORD, new HashSet<>(Tag.ITEMS_SWORDS.getValues()));
 		tools.put(ToolType.TRIDENT, new HashSet<>(Collections.singletonList(Material.TRIDENT)));
 		tools.put(ToolType.MACE, new HashSet<>(Collections.singletonList(Material.MACE)));
@@ -87,6 +89,12 @@ public enum ToolType {
 		tools.get(ToolType.TOOLS).addAll(ToolType.MACE.getToolMaterials());
 
 		tools.put(ToolType.ALL, all);
+	}
+
+	// for tags missing on older servers (spears: 1.21.11+)
+	private static @NotNull Set<Material> getTagValues(final String name) {
+		final Tag<Material> tag = Bukkit.getTag(Tag.REGISTRY_ITEMS, NamespacedKey.minecraft(name), Material.class);
+		return tag == null ? new HashSet<>() : new HashSet<>(tag.getValues());
 	}
 
 	private static @NotNull EnumMap<ToolType, Set<Material>> getTools() {

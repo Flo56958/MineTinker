@@ -6,7 +6,8 @@ import de.flo56958.minetinker.data.ToolType;
 import de.flo56958.minetinker.modifiers.Modifier;
 import de.flo56958.minetinker.utils.ChatWriter;
 import de.flo56958.minetinker.utils.ConfigurationManager;
-import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -17,7 +18,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -67,7 +67,7 @@ public class Frostbite extends Modifier implements Listener {
 		config.addDefault("Color", "%AQUA%");
 		config.addDefault("MaxLevel", 5);
 		config.addDefault("SlotCost", 1);
-		config.addDefault("ModifierItemMaterial", Material.ICE_BALL.name());
+		config.addDefault("ModifierItemMaterial", "ICE_BALL");
 		config.addDefault("Duration", 120); //ticks INTEGER (20 ticks ~ 1 sec)
 		config.addDefault("DurationMultiplier", 1.1); //Duration * (Multiplier^Level) DOUBLE
 		config.addDefault("EffectAmplifier", 1); //per Level (Level 1 = 0, Level 2 = 1, Level 3 = 2, ...) INTEGER
@@ -132,6 +132,6 @@ public class Frostbite extends Modifier implements Listener {
 				"Duration(" + duration + ")",
 				"Amplifier(" + amplifier + ")",
 				"Entity(" + entity.getType() + ")");
-		return new PotionEffect(PotionEffectType.FREEZING, duration, amplifier, false, false);
+		return new PotionEffect(Registry.EFFECT.get(NamespacedKey.minecraft("freezing")), duration, amplifier, false, false);
 	}
 }

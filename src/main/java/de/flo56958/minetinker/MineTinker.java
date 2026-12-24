@@ -14,6 +14,7 @@ import de.flo56958.minetinker.utils.playerconfig.PlayerConfigurationManager;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.TabExecutor;
@@ -148,7 +149,7 @@ public class MineTinker extends JavaPlugin {
 		modManager.register(Farming.instance());
 		modManager.register(Fiery.instance());
 		modManager.register(Freezing.instance());
-		modManager.register(Frostbite.instance());
+		if (Material.getMaterial("ICE_BALL") != null) modManager.register(Frostbite.instance()); // 26.4+
 		modManager.register(Glowing.instance());
 		modManager.register(Hardened.instance());
 		modManager.register(Haste.instance());

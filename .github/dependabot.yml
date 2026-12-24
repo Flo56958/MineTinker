@@ -7,6 +7,8 @@ version: 2
 updates:
   - package-ecosystem: "gradle"
     directory: "/" # Location of package manifests
+    ignore:
+      - dependency-name: "org.spigotmc:spigot-api" # pinned to the oldest supported version
     schedule:
       # Check for updates to GitHub Actions every weekday
       interval: "daily"

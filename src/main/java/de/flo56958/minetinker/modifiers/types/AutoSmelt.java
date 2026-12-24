@@ -103,10 +103,10 @@ public class AutoSmelt extends PlayerConfigurableModifier implements Listener {
 		conversions.put(Material.RED_SANDSTONE, new Triplet(Material.SMOOTH_RED_SANDSTONE, 1));
 		conversions.put(Material.SNOW, new Triplet(Material.AIR, 0));
 		conversions.put(Material.SNOW_BLOCK, new Triplet(Material.AIR, 0));
-		conversions.put(Material.SNOW_BRICKS, new Triplet(Material.AIR, 0));
-		conversions.put(Material.SNOW_BRICK_SLAB, new Triplet(Material.AIR, 0));
-		conversions.put(Material.SNOW_BRICK_STAIRS, new Triplet(Material.AIR, 0));
-		conversions.put(Material.SNOW_BRICK_WALL, new Triplet(Material.AIR, 0));
+		for (final String name : new String[]{"SNOW_BRICKS", "SNOW_BRICK_SLAB", "SNOW_BRICK_STAIRS", "SNOW_BRICK_WALL"}) { // 26.4+
+			final Material snow = Material.getMaterial(name);
+			if (snow != null) conversions.put(snow, new Triplet(Material.AIR, 0));
+		}
 		conversions.put(Material.RED_SAND, new Triplet(Material.RED_STAINED_GLASS, 1));
 		conversions.put(Material.WHITE_TERRACOTTA, new Triplet(Material.WHITE_GLAZED_TERRACOTTA, 1));
 		conversions.put(Material.ORANGE_TERRACOTTA, new Triplet(Material.ORANGE_GLAZED_TERRACOTTA, 1));
