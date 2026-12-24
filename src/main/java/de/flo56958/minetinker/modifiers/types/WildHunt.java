@@ -19,7 +19,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -187,17 +186,8 @@ public class WildHunt extends Modifier implements Listener {
 		return lore;
 	}
 
-	private static class Tupel {
+	private record Tupel(Material material, Material replaces) {
 		private static final String regex = ":";
-
-		final Material material;
-		final Material replaces;
-
-		@Contract(pure = true)
-		private Tupel(final Material m, final Material replaces) {
-			this.material = m;
-			this.replaces = replaces;
-		}
 
 		@Nullable
 		static WildHunt.Tupel fromString(@NotNull String input) {
@@ -208,11 +198,6 @@ public class WildHunt extends Modifier implements Listener {
 			} catch (IllegalArgumentException e) {
 				return null;
 			}
-		}
-
-		@Override
-		public int hashCode() {
-			return this.toString().hashCode();
 		}
 
 		@NotNull
