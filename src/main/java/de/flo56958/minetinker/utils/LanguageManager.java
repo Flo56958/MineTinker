@@ -90,11 +90,6 @@ public class LanguageManager {
 		}
 	}
 
-	public static void cleanup() {
-		langFile = null;
-		langBackup = null;
-	}
-
 	/**
 	 * @param path the Path to the Strings location
 	 * @return "" on failure (empty String)

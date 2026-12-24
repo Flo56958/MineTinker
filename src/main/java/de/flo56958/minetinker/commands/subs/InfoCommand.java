@@ -59,6 +59,8 @@ public class InfoCommand implements SubCommand {
 			} catch (IOException | URISyntaxException e) {
 				lore.add(ChatColor.RED + LanguageManager.getString("Commands.Info.Failure"));
 			}
+			// the server may have stopped during the web requests; GUIs can't be registered then
+			if (!MineTinker.getPlugin().isEnabled()) return;
 			meta.setLore(lore);
 			stack.setItemMeta(meta);
 			window.addButton(3, stack);

@@ -52,8 +52,11 @@ public class ConfigurationManager {
 			if (config.equals("config.yml")) continue;
 			final FileConfiguration fileConfiguration = configs.get(config);
 
+			final File file = configsFolder.get(fileConfiguration);
+			if (!file.exists()) continue; // e.g. layout.yml on first start
+
 			try {
-				fileConfiguration.load(configsFolder.get(fileConfiguration));
+				fileConfiguration.load(file);
 			} catch (IOException | InvalidConfigurationException e) {
 				e.printStackTrace();
 			}
